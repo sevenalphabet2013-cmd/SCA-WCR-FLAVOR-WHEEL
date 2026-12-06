@@ -26,14 +26,25 @@
     --font-en: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   }
 
-  html {
+  html,
+  html[lang="fa"] {
     font-family: var(--font-fa);
     scroll-behavior: smooth;
+  }
+
+  html[lang="en"] {
+    font-family: var(--font-en);
   }
 
   .font-en {
     font-family: var(--font-en);
     direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  .font-fa {
+    font-family: var(--font-fa);
+    direction: rtl;
     unicode-bidi: isolate;
   }
 

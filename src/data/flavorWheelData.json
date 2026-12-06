@@ -49,7 +49,8 @@
         {
           "name": "Floral",
           "page": 48,
-          "reasonFa": "مدخل مستقل در بخش Floral؛ تعریف آن («عطر شیرین، سبک و خوش‌بو مرتبط با گل‌های تازه») دقیقاً با بلوک Floral در حلقهٔ دوم مطابقت دارد."
+          "reasonFa": "مدخل مستقل در بخش Floral؛ تعریف آن («عطر شیرین، سبک و خوش‌بو مرتبط با گل‌های تازه») دقیقاً با بلوک Floral در حلقهٔ دوم مطابقت دارد.",
+          "reasonEn": "Standalone entry in the Floral section; its definition (\"a sweet, light, slightly fragrant aromatic associated with fresh flowers\") matches the middle-ring Floral block."
         }
       ],
       "references": [],
@@ -98,7 +99,9 @@
             "preparationEn": "Prepare according to kit instructions (sniff directly from vial or dilute per package guide)."
           }
         ]
-      }
+      },
+      "statusNoteEn": "This inner-ring block serves as the Floral category header and encompasses both the Floral sub-branch (middle ring) and Black Tea.",
+      "reviewNoteEn": "The \"Floral\" label appears on both the inner ring (grouping Black Tea and Floral) and the middle ring (grouping Chamomile, Rose, and Jasmine), whereas WCR Sensory Lexicon 2.0 contains only one standalone \"Floral\" entry (p. 48) describing fresh flowers, which matches the middle-ring block. Editorial review is required for the inner-ring block to avoid duplication or guessing."
     },
     {
       "id": "floral__black-tea",
@@ -191,7 +194,8 @@
           "preparationFa": "طبق دستورالعمل روی بسته‌بندی FlavorActiV آماده شود.",
           "preparationEn": "Prepare according to FlavorActiV package instructions.",
           "intensityNoteFa": "این نمونهٔ مرجع FlavorActiV به‌عنوان بازنمایی کیفی معتبر تأیید شده، اما در واژه‌نامهٔ WCR 2.0 نمرهٔ شدت ۱۵‌نقطه‌ای برای آن ثبت نشده است.",
-          "url": "https://www.flavoractiv.coffee/ger"
+          "url": "https://www.flavoractiv.coffee/ger",
+          "intensityNoteEn": "This FlavorActiV standard is a validated qualitative reference in WCR Sensory Lexicon 2.0, without a recorded 15-point intensity score."
         }
       ],
       "childrenIds": [
@@ -337,10 +341,12 @@
           "preparationFa": "طبق دستورالعمل روی بسته‌بندی FlavorActiV آماده شود.",
           "preparationEn": "Prepare according to FlavorActiV package instructions.",
           "intensityNoteFa": "این نمونهٔ مرجع FlavorActiV به‌عنوان بازنمایی کیفی معتبر تأیید شده، اما در واژه‌نامهٔ WCR 2.0 نمرهٔ شدت ۱۵‌نقطه‌ای برای آن ثبت نشده است.",
-          "url": "https://www.flavoractiv.coffee/ind"
+          "url": "https://www.flavoractiv.coffee/ind",
+          "intensityNoteEn": "This FlavorActiV standard is a validated qualitative reference in WCR Sensory Lexicon 2.0, without a recorded 15-point intensity score."
         }
       ],
-      "childrenIds": []
+      "childrenIds": [],
+      "crossRefNoteEn": "Additional calibration references for this entry continue on page 49."
     },
     {
       "id": "fruity",
@@ -713,7 +719,8 @@
             "preparationEn": "One drop of oil on a cotton ball; place in a plastic or glass cup and cover."
           }
         ]
-      }
+      },
+      "crossRefNoteEn": "Additional calibration references for this entry continue on page 18."
     },
     {
       "id": "fruity__dried-fruit__raisin",
@@ -888,7 +895,8 @@
           "preparationFa": "طبق دستورالعمل روی بسته‌بندی FlavorActiV آماده شود.",
           "preparationEn": "Prepare according to FlavorActiV package instructions.",
           "intensityNoteFa": "این نمونهٔ مرجع FlavorActiV به‌عنوان بازنمایی کیفی معتبر تأیید شده، اما در واژه‌نامهٔ WCR 2.0 نمرهٔ شدت ۱۵‌نقطه‌ای برای آن ثبت نشده است.",
-          "url": "https://www.flavoractiv.coffee/coc"
+          "url": "https://www.flavoractiv.coffee/coc",
+          "intensityNoteEn": "This FlavorActiV standard is a validated qualitative reference in WCR Sensory Lexicon 2.0, without a recorded 15-point intensity score."
         }
       ],
       "childrenIds": []
@@ -995,7 +1003,8 @@
           "preparationFa": "طبق دستورالعمل روی بسته‌بندی FlavorActiV آماده شود.",
           "preparationEn": "Prepare according to FlavorActiV package instructions.",
           "intensityNoteFa": "این نمونهٔ مرجع FlavorActiV به‌عنوان بازنمایی کیفی معتبر تأیید شده، اما در واژه‌نامهٔ WCR 2.0 نمرهٔ شدت ۱۵‌نقطه‌ای برای آن ثبت نشده است.",
-          "url": "https://www.flavoractiv.coffee/pin"
+          "url": "https://www.flavoractiv.coffee/pin",
+          "intensityNoteEn": "This FlavorActiV standard is a validated qualitative reference in WCR Sensory Lexicon 2.0, without a recorded 15-point intensity score."
         }
       ],
       "childrenIds": []
@@ -1032,7 +1041,8 @@
           "preparationFa": "طبق دستورالعمل روی بسته‌بندی FlavorActiV آماده شود.",
           "preparationEn": "Prepare according to FlavorActiV package instructions.",
           "intensityNoteFa": "این نمونهٔ مرجع FlavorActiV به‌عنوان بازنمایی کیفی معتبر تأیید شده، اما در واژه‌نامهٔ WCR 2.0 نمرهٔ شدت ۱۵‌نقطه‌ای برای آن ثبت نشده است.",
-          "url": "https://www.flavoractiv.coffee/gra"
+          "url": "https://www.flavoractiv.coffee/gra",
+          "intensityNoteEn": "This FlavorActiV standard is a validated qualitative reference in WCR Sensory Lexicon 2.0, without a recorded 15-point intensity score."
         }
       ],
       "childrenIds": []
@@ -1077,7 +1087,8 @@
           "preparationFa": "طبق دستورالعمل روی بسته‌بندی FlavorActiV آماده شود.",
           "preparationEn": "Prepare according to FlavorActiV package instructions.",
           "intensityNoteFa": "این نمونهٔ مرجع FlavorActiV به‌عنوان بازنمایی کیفی معتبر تأیید شده، اما در واژه‌نامهٔ WCR 2.0 نمرهٔ شدت ۱۵‌نقطه‌ای برای آن ثبت نشده است.",
-          "url": "https://www.flavoractiv.coffee/app"
+          "url": "https://www.flavoractiv.coffee/app",
+          "intensityNoteEn": "This FlavorActiV standard is a validated qualitative reference in WCR Sensory Lexicon 2.0, without a recorded 15-point intensity score."
         }
       ],
       "childrenIds": []
@@ -1394,7 +1405,8 @@
       "childrenIds": [
         "sour-fermented__sour",
         "sour-fermented__alcohol-fermented"
-      ]
+      ],
+      "statusNoteEn": "This block is a category header on the Flavor Wheel grouping the Sour/Acid and Alcohol/Fermented sections of WCR Sensory Lexicon 2.0 without a standalone lexicon entry. Select a sub-branch to view definitions and calibration references."
     },
     {
       "id": "sour-fermented__sour",
@@ -1437,7 +1449,8 @@
           "preparationFa": "طبق دستورالعمل روی بسته‌بندی FlavorActiV آماده شود.",
           "preparationEn": "Prepare according to FlavorActiV package instructions.",
           "intensityNoteFa": "این نمونهٔ مرجع FlavorActiV به‌عنوان بازنمایی کیفی معتبر تأیید شده، اما در واژه‌نامهٔ WCR 2.0 نمرهٔ شدت ۱۵‌نقطه‌ای برای آن ثبت نشده است.",
-          "url": "https://www.flavoractiv.coffee/sou"
+          "url": "https://www.flavoractiv.coffee/sou",
+          "intensityNoteEn": "This FlavorActiV standard is a validated qualitative reference in WCR Sensory Lexicon 2.0, without a recorded 15-point intensity score."
         }
       ],
       "childrenIds": [
@@ -1475,7 +1488,8 @@
             "preparationEn": "Prepare according to FlavorActiV package instructions."
           }
         ]
-      }
+      },
+      "crossRefNoteEn": "Also cross-referenced in the Sour/Acid section (p. 23) back to Taste Basics (the printed cross-reference on p. 23 erroneously cites p. 13, while the full entry is printed on p. 14)."
     },
     {
       "id": "sour-fermented__sour__sour-aromatics",
@@ -1576,7 +1590,8 @@
           "preparationFa": "طبق دستورالعمل روی بسته‌بندی FlavorActiV آماده شود.",
           "preparationEn": "Prepare according to FlavorActiV package instructions.",
           "intensityNoteFa": "این نمونهٔ مرجع FlavorActiV به‌عنوان بازنمایی کیفی معتبر تأیید شده، اما در واژه‌نامهٔ WCR 2.0 نمرهٔ شدت ۱۵‌نقطه‌ای برای آن ثبت نشده است.",
-          "url": "https://www.flavoractiv.coffee/ace"
+          "url": "https://www.flavoractiv.coffee/ace",
+          "intensityNoteEn": "This FlavorActiV standard is a validated qualitative reference in WCR Sensory Lexicon 2.0, without a recorded 15-point intensity score."
         }
       ],
       "childrenIds": []
@@ -1621,7 +1636,8 @@
           "preparationFa": "طبق دستورالعمل روی بسته‌بندی FlavorActiV آماده شود.",
           "preparationEn": "Prepare according to FlavorActiV package instructions.",
           "intensityNoteFa": "این نمونهٔ مرجع FlavorActiV به‌عنوان بازنمایی کیفی معتبر تأیید شده، اما در واژه‌نامهٔ WCR 2.0 نمرهٔ شدت ۱۵‌نقطه‌ای برای آن ثبت نشده است.",
-          "url": "https://www.flavoractiv.coffee/but"
+          "url": "https://www.flavoractiv.coffee/but",
+          "intensityNoteEn": "This FlavorActiV standard is a validated qualitative reference in WCR Sensory Lexicon 2.0, without a recorded 15-point intensity score."
         }
       ],
       "childrenIds": []
@@ -1666,7 +1682,8 @@
           "preparationFa": "طبق دستورالعمل روی بسته‌بندی FlavorActiV آماده شود.",
           "preparationEn": "Prepare according to FlavorActiV package instructions.",
           "intensityNoteFa": "این نمونهٔ مرجع FlavorActiV به‌عنوان بازنمایی کیفی معتبر تأیید شده، اما در واژه‌نامهٔ WCR 2.0 نمرهٔ شدت ۱۵‌نقطه‌ای برای آن ثبت نشده است.",
-          "url": "https://www.flavoractiv.coffee/iso"
+          "url": "https://www.flavoractiv.coffee/iso",
+          "intensityNoteEn": "This FlavorActiV standard is a validated qualitative reference in WCR Sensory Lexicon 2.0, without a recorded 15-point intensity score."
         }
       ],
       "childrenIds": []
@@ -1778,7 +1795,8 @@
         {
           "name": "Alcohol",
           "page": 26,
-          "reasonFa": "تنها مدخل فصل Alcohol/Fermented در WCR 2.0 است که بلوک مجزایی در حلقهٔ بیرونی چرخه ندارد."
+          "reasonFa": "تنها مدخل فصل Alcohol/Fermented در WCR 2.0 است که بلوک مجزایی در حلقهٔ بیرونی چرخه ندارد.",
+          "reasonEn": "The only entry in the WCR 2.0 Alcohol/Fermented section without its own outer-ring block on the wheel."
         }
       ],
       "references": [],
@@ -1808,7 +1826,9 @@
             "preparationEn": "One drop of oil on a cotton ball, place in a plastic or glass cup and cover."
           }
         ]
-      }
+      },
+      "statusNoteEn": "In WCR Sensory Lexicon 2.0, Alcohol/Fermented is a section header without its own standalone entry; however, a standalone Alcohol entry (p. 26) appears in this section without a separate outer-ring block on the wheel.",
+      "reviewNoteEn": "WCR Sensory Lexicon 2.0 includes a standalone \"Alcohol\" entry (p. 26) that has no dedicated outer-ring block on the SCA Flavor Wheel. Because it is ambiguous whether \"Alcohol/Fermented\" is strictly a category header or also stands in for \"Alcohol\", no definition, intensity, or page number has been guessed."
     },
     {
       "id": "sour-fermented__alcohol-fermented__winey",
@@ -1905,10 +1925,12 @@
           "preparationFa": "طبق دستورالعمل روی بسته‌بندی FlavorActiV آماده شود.",
           "preparationEn": "Prepare according to FlavorActiV package instructions.",
           "intensityNoteFa": "این نمونهٔ مرجع FlavorActiV به‌عنوان بازنمایی کیفی معتبر تأیید شده، اما در واژه‌نامهٔ WCR 2.0 نمرهٔ شدت ۱۵‌نقطه‌ای برای آن ثبت نشده است.",
-          "url": "https://www.flavoractiv.coffee/fer"
+          "url": "https://www.flavoractiv.coffee/fer",
+          "intensityNoteEn": "This FlavorActiV standard is a validated qualitative reference in WCR Sensory Lexicon 2.0, without a recorded 15-point intensity score."
         }
       ],
-      "childrenIds": []
+      "childrenIds": [],
+      "crossRefNoteEn": "Additional calibration references for this entry continue on page 27."
     },
     {
       "id": "sour-fermented__alcohol-fermented__overripe",
@@ -1944,7 +1966,8 @@
           "preparationEn": "Freeze an overripe banana. Microwave the frozen banana for 1 minute. Mash the cooked banana. Place mash in a 1-ounce cup. Cover with a plastic lid."
         }
       ],
-      "childrenIds": []
+      "childrenIds": [],
+      "statusNoteEn": "Labeled \"Overripe\" on the wheel and matched by meaning and hierarchy to the \"Overripe/Near Fermented\" entry on page 27 of WCR Sensory Lexicon 2.0."
     },
     {
       "id": "green-vegetative",
@@ -1967,12 +1990,14 @@
         {
           "name": "Green",
           "page": 29,
-          "reasonFa": "مدخل مستقل در فصل Green/Vegetative که روی چرخه بلوک مجزای حلقهٔ سوم ندارد."
+          "reasonFa": "مدخل مستقل در فصل Green/Vegetative که روی چرخه بلوک مجزای حلقهٔ سوم ندارد.",
+          "reasonEn": "Standalone entry in the Green/Vegetative section that has no dedicated outer-ring block on the wheel."
         },
         {
           "name": "Vegetative",
           "page": 30,
-          "reasonFa": "دارای بلوک مستقل در حلقهٔ سوم زیر همین شاخه است."
+          "reasonFa": "دارای بلوک مستقل در حلقهٔ سوم زیر همین شاخه است.",
+          "reasonEn": "Already has its own dedicated outer-ring block under this branch."
         }
       ],
       "references": [],
@@ -2002,7 +2027,9 @@
             "preparationEn": "Prepare according to FlavorActiV package instructions."
           }
         ]
-      }
+      },
+      "statusNoteEn": "\"Green/Vegetative\" is a section header in WCR Sensory Lexicon 2.0 rather than a combined entry, and the same label also repeats in the middle ring.",
+      "reviewNoteEn": "WCR Sensory Lexicon 2.0 has two separate entries — \"Green\" (p. 29, with no standalone wheel block) and \"Vegetative\" (p. 30, which has its own outer-ring block) — while \"Green/Vegetative\" repeats in both Ring 1 and Ring 2 of the wheel. To avoid guessing, no definition or page number has been assigned."
     },
     {
       "id": "green-vegetative__olive-oil",
@@ -2079,7 +2106,8 @@
         {
           "name": "Green",
           "page": 29,
-          "reasonFa": "تعریف WCR برای Green («عطر مشخصهٔ مواد گیاهی تازه شامل برگ، نارس، علفی و غلاف نخود») با زیرشاخه‌های این بلوک هم‌پوشانی زیادی دارد."
+          "reasonFa": "تعریف WCR برای Green («عطر مشخصهٔ مواد گیاهی تازه شامل برگ، نارس، علفی و غلاف نخود») با زیرشاخه‌های این بلوک هم‌پوشانی زیادی دارد.",
+          "reasonEn": "The WCR definition of Green (\"the aromatic characteristic of fresh, plant-based material — leafy, under-ripe, grassy, peapod\") overlaps closely with this block’s sub-branches."
         }
       ],
       "references": [],
@@ -2112,7 +2140,9 @@
             "preparationEn": "Prepare according to FlavorActiV package instructions."
           }
         ]
-      }
+      },
+      "statusNoteEn": "This middle-ring block groups seven outer-ring green and vegetative descriptors and requires editorial review regarding whether it should map directly to the \"Green\" entry (p. 29).",
+      "reviewNoteEn": "WCR Sensory Lexicon 2.0 contains a standalone \"Green\" entry (p. 29), while the SCA wheel displays \"Green/Vegetative\" in Ring 2 instead of \"Green\". Because a direct 1:1 mapping to \"Green\" is not definitive and this block may serve purely as a subgroup header, no definition or page number has been guessed."
     },
     {
       "id": "green-vegetative__green-vegetative__under-ripe",
@@ -2173,7 +2203,8 @@
           "preparationFa": "طبق دستورالعمل روی بسته‌بندی FlavorActiV آماده شود.",
           "preparationEn": "Prepare according to FlavorActiV package instructions.",
           "intensityNoteFa": "این نمونهٔ مرجع FlavorActiV به‌عنوان بازنمایی کیفی معتبر تأیید شده، اما در واژه‌نامهٔ WCR 2.0 نمرهٔ شدت ۱۵‌نقطه‌ای برای آن ثبت نشده است.",
-          "url": "https://www.flavoractiv.coffee/atl"
+          "url": "https://www.flavoractiv.coffee/atl",
+          "intensityNoteEn": "This FlavorActiV standard is a validated qualitative reference in WCR Sensory Lexicon 2.0, without a recorded 15-point intensity score."
         }
       ],
       "childrenIds": []
@@ -2210,7 +2241,8 @@
           "preparationFa": "طبق دستورالعمل روی بسته‌بندی FlavorActiV آماده شود.",
           "preparationEn": "Prepare according to FlavorActiV package instructions.",
           "intensityNoteFa": "این نمونهٔ مرجع FlavorActiV به‌عنوان بازنمایی کیفی معتبر تأیید شده، اما در واژه‌نامهٔ WCR 2.0 نمرهٔ شدت ۱۵‌نقطه‌ای برای آن ثبت نشده است.",
-          "url": "https://www.flavoractiv.coffee/fre"
+          "url": "https://www.flavoractiv.coffee/fre",
+          "intensityNoteEn": "This FlavorActiV standard is a validated qualitative reference in WCR Sensory Lexicon 2.0, without a recorded 15-point intensity score."
         }
       ],
       "childrenIds": []
@@ -2424,7 +2456,8 @@
             "preparationEn": "Option 1: Sniff directly from vial. Option 2: 4 drops in 20 mL water. Option 3: Follow package instructions."
           }
         ]
-      }
+      },
+      "statusNoteEn": "This block is a top-level category header on the Flavor Wheel grouping the Papery/Musty and Chemical sub-branches, with no standalone entry in WCR Sensory Lexicon 2.0. Select a sub-branch to view definitions."
     },
     {
       "id": "other__papery-musty",
@@ -2475,7 +2508,8 @@
             "preparationEn": "Prepare according to FlavorActiV package instructions."
           }
         ]
-      }
+      },
+      "statusNoteEn": "This middle-ring category header groups the Stale/Papery and Earthy sections of WCR Sensory Lexicon 2.0 without a standalone entry. Select one of its outer-ring descriptors."
     },
     {
       "id": "other__papery-musty__stale",
@@ -2571,7 +2605,8 @@
           "preparationFa": "طبق دستورالعمل روی بسته‌بندی FlavorActiV آماده شود.",
           "preparationEn": "Prepare according to FlavorActiV package instructions.",
           "intensityNoteFa": "این نمونهٔ مرجع FlavorActiV به‌عنوان بازنمایی کیفی معتبر تأیید شده، اما در واژه‌نامهٔ WCR 2.0 نمرهٔ شدت ۱۵‌نقطه‌ای برای آن ثبت نشده است.",
-          "url": "https://www.flavoractiv.coffee/pap"
+          "url": "https://www.flavoractiv.coffee/pap",
+          "intensityNoteEn": "This FlavorActiV standard is a validated qualitative reference in WCR Sensory Lexicon 2.0, without a recorded 15-point intensity score."
         }
       ],
       "childrenIds": []
@@ -2673,7 +2708,8 @@
           "preparationFa": "طبق دستورالعمل روی بسته‌بندی FlavorActiV آماده شود.",
           "preparationEn": "Prepare according to FlavorActiV package instructions.",
           "intensityNoteFa": "این نمونهٔ مرجع FlavorActiV به‌عنوان بازنمایی کیفی معتبر تأیید شده، اما در واژه‌نامهٔ WCR 2.0 نمرهٔ شدت ۱۵‌نقطه‌ای برای آن ثبت نشده است.",
-          "url": "https://www.flavoractiv.coffee/mol"
+          "url": "https://www.flavoractiv.coffee/mol",
+          "intensityNoteEn": "This FlavorActiV standard is a validated qualitative reference in WCR Sensory Lexicon 2.0, without a recorded 15-point intensity score."
         }
       ],
       "childrenIds": []
@@ -2718,7 +2754,8 @@
           "preparationFa": "طبق دستورالعمل روی بسته‌بندی FlavorActiV آماده شود.",
           "preparationEn": "Prepare according to FlavorActiV package instructions.",
           "intensityNoteFa": "این نمونهٔ مرجع FlavorActiV به‌عنوان بازنمایی کیفی معتبر تأیید شده، اما در واژه‌نامهٔ WCR 2.0 نمرهٔ شدت ۱۵‌نقطه‌ای برای آن ثبت نشده است.",
-          "url": "https://www.flavoractiv.coffee/geo"
+          "url": "https://www.flavoractiv.coffee/geo",
+          "intensityNoteEn": "This FlavorActiV standard is a validated qualitative reference in WCR Sensory Lexicon 2.0, without a recorded 15-point intensity score."
         }
       ],
       "childrenIds": []
@@ -2763,7 +2800,8 @@
           "preparationFa": "طبق دستورالعمل روی بسته‌بندی FlavorActiV آماده شود.",
           "preparationEn": "Prepare according to FlavorActiV package instructions.",
           "intensityNoteFa": "این نمونهٔ مرجع FlavorActiV به‌عنوان بازنمایی کیفی معتبر تأیید شده، اما در واژه‌نامهٔ WCR 2.0 نمرهٔ شدت ۱۵‌نقطه‌ای برای آن ثبت نشده است.",
-          "url": "https://www.flavoractiv.coffee/wet"
+          "url": "https://www.flavoractiv.coffee/wet",
+          "intensityNoteEn": "This FlavorActiV standard is a validated qualitative reference in WCR Sensory Lexicon 2.0, without a recorded 15-point intensity score."
         }
       ],
       "childrenIds": []
@@ -2821,7 +2859,8 @@
           "preparationEn": "Heat the broth and serve in a 1-ounce cup. Cover with a plastic lid."
         }
       ],
-      "childrenIds": []
+      "childrenIds": [],
+      "statusNoteEn": "Labeled \"Meaty Brothy\" (without a slash) on the wheel and corresponds directly to the \"Meaty/Brothy\" entry on page 33 of WCR Sensory Lexicon 2.0."
     },
     {
       "id": "other__papery-musty__phenolic",
@@ -2855,7 +2894,8 @@
           "preparationFa": "طبق دستورالعمل روی بسته‌بندی FlavorActiV آماده شود.",
           "preparationEn": "Prepare according to FlavorActiV package instructions.",
           "intensityNoteFa": "این نمونهٔ مرجع FlavorActiV به‌عنوان بازنمایی کیفی معتبر تأیید شده، اما در واژه‌نامهٔ WCR 2.0 نمرهٔ شدت ۱۵‌نقطه‌ای برای آن ثبت نشده است.",
-          "url": "https://www.flavoractiv.coffee/med"
+          "url": "https://www.flavoractiv.coffee/med",
+          "intensityNoteEn": "This FlavorActiV standard is a validated qualitative reference in WCR Sensory Lexicon 2.0, without a recorded 15-point intensity score."
         }
       ],
       "childrenIds": []
@@ -2912,7 +2952,8 @@
             "preparationEn": "Option 1: Sniff directly from vial. Option 2: 4 drops in 20 mL water, or follow FlavorActiV package instructions."
           }
         ]
-      }
+      },
+      "statusNoteEn": "\"Chemical\" is a section header in WCR Sensory Lexicon 2.0 without a standalone definition or calibration reference. Select its sub-branches (Bitter, Salty, Medicinal, Petroleum, Skunky, or Rubber)."
     },
     {
       "id": "other__chemical__bitter",
@@ -2971,10 +3012,12 @@
           "preparationFa": "طبق دستورالعمل روی بسته‌بندی FlavorActiV آماده شود.",
           "preparationEn": "Prepare according to FlavorActiV package instructions.",
           "intensityNoteFa": "این نمونهٔ مرجع FlavorActiV به‌عنوان بازنمایی کیفی معتبر تأیید شده، اما در واژه‌نامهٔ WCR 2.0 نمرهٔ شدت ۱۵‌نقطه‌ای برای آن ثبت نشده است.",
-          "url": "https://www.flavoractiv.coffee/bit"
+          "url": "https://www.flavoractiv.coffee/bit",
+          "intensityNoteEn": "This FlavorActiV standard is a validated qualitative reference in WCR Sensory Lexicon 2.0, without a recorded 15-point intensity score."
         }
       ],
-      "childrenIds": []
+      "childrenIds": [],
+      "crossRefNoteEn": "Also cross-referenced in the Chemical section (p. 34) back to the \"Taste Basics\" entry on page 14."
     },
     {
       "id": "other__chemical__salty",
@@ -3009,10 +3052,12 @@
           "preparationFa": "طبق دستورالعمل روی بسته‌بندی FlavorActiV آماده شود.",
           "preparationEn": "Prepare according to FlavorActiV package instructions.",
           "intensityNoteFa": "این نمونهٔ مرجع FlavorActiV به‌عنوان بازنمایی کیفی معتبر تأیید شده، اما در واژه‌نامهٔ WCR 2.0 نمرهٔ شدت ۱۵‌نقطه‌ای برای آن ثبت نشده است.",
-          "url": "https://www.flavoractiv.coffee/sal"
+          "url": "https://www.flavoractiv.coffee/sal",
+          "intensityNoteEn": "This FlavorActiV standard is a validated qualitative reference in WCR Sensory Lexicon 2.0, without a recorded 15-point intensity score."
         }
       ],
-      "childrenIds": []
+      "childrenIds": [],
+      "crossRefNoteEn": "Also cross-referenced in the Chemical section (p. 34) back to Taste Basics (the printed cross-reference on p. 34 erroneously cites p. 14, while the Salty entry is printed on p. 15)."
     },
     {
       "id": "other__chemical__medicinal",
@@ -3097,7 +3142,8 @@
           "preparationFa": "طبق دستورالعمل روی بسته‌بندی FlavorActiV آماده شود.",
           "preparationEn": "Prepare according to FlavorActiV package instructions.",
           "intensityNoteFa": "این نمونهٔ مرجع FlavorActiV به‌عنوان بازنمایی کیفی معتبر تأیید شده، اما در واژه‌نامهٔ WCR 2.0 نمرهٔ شدت ۱۵‌نقطه‌ای برای آن ثبت نشده است.",
-          "url": "https://www.flavoractiv.coffee/die"
+          "url": "https://www.flavoractiv.coffee/die",
+          "intensityNoteEn": "This FlavorActiV standard is a validated qualitative reference in WCR Sensory Lexicon 2.0, without a recorded 15-point intensity score."
         }
       ],
       "childrenIds": []
@@ -3511,7 +3557,8 @@
           "preparationEn": "Obtain ashes from burned wood (from fireplace or outdoor fire pit). Place ashes in 2-ounce glass jars with screw-on type lids. Fill jars approximately 1/3 full. This may be prepared several days in advance and stored at room temperature, tightly sealed. Prepare one jar for every three participants."
         }
       ],
-      "childrenIds": []
+      "childrenIds": [],
+      "crossRefNoteEn": "Additional calibration references for this entry (Wood Ashes) continue on page 38."
     },
     {
       "id": "roasted__burnt__brown-roast",
@@ -3605,7 +3652,8 @@
             "preparationEn": "Option 1: Sniff directly from vial. Option 2: 4 drops in 20 mL water. Option 3: Follow package instructions."
           }
         ]
-      }
+      },
+      "statusNoteEn": "\"Cereal\" is a section header in WCR Sensory Lexicon 2.0 without a standalone definition or calibration reference. Select its sub-branches (Grain or Malt)."
     },
     {
       "id": "roasted__cereal__grain",
@@ -3726,7 +3774,8 @@
             "preparationEn": "Prepare according to FlavorActiV package instructions."
           }
         ]
-      }
+      },
+      "statusNoteEn": "\"Spices\" is a section header in WCR Sensory Lexicon 2.0 without a standalone definition or calibration reference. Select a sub-branch to explore descriptors in this family."
     },
     {
       "id": "spices__pungent",
@@ -3830,7 +3879,8 @@
           "preparationFa": "طبق دستورالعمل روی بسته‌بندی FlavorActiV آماده شود.",
           "preparationEn": "Prepare according to FlavorActiV package instructions.",
           "intensityNoteFa": "این نمونهٔ مرجع FlavorActiV به‌عنوان بازنمایی کیفی معتبر تأیید شده، اما در واژه‌نامهٔ WCR 2.0 نمرهٔ شدت ۱۵‌نقطه‌ای برای آن ثبت نشده است.",
-          "url": "https://www.flavoractiv.coffee/phe"
+          "url": "https://www.flavoractiv.coffee/phe",
+          "intensityNoteEn": "This FlavorActiV standard is a validated qualitative reference in WCR Sensory Lexicon 2.0, without a recorded 15-point intensity score."
         }
       ],
       "childrenIds": [
@@ -3968,7 +4018,8 @@
       "childrenIds": [
         "nutty-cocoa__nutty",
         "nutty-cocoa__cocoa"
-      ]
+      ],
+      "statusNoteEn": "This block is a category header on the Flavor Wheel grouping the Nutty and Cocoa sections of WCR Sensory Lexicon 2.0 without a standalone entry. Select Nutty or Cocoa to view definitions."
     },
     {
       "id": "nutty-cocoa__nutty",
@@ -4121,7 +4172,8 @@
           "preparationEn": "Place ¼ teaspoon of hazelnut extract in 1 cup of whole milk. Cover with a plastic lid."
         }
       ],
-      "childrenIds": []
+      "childrenIds": [],
+      "crossRefNoteEn": "Additional calibration references for this entry (hazelnut extract in milk) continue on page 43."
     },
     {
       "id": "nutty-cocoa__nutty__almond",
@@ -4155,7 +4207,8 @@
           "preparationFa": "طبق دستورالعمل روی بسته‌بندی FlavorActiV آماده شود.",
           "preparationEn": "Prepare according to FlavorActiV package instructions.",
           "intensityNoteFa": "این نمونهٔ مرجع FlavorActiV به‌عنوان بازنمایی کیفی معتبر تأیید شده، اما در واژه‌نامهٔ WCR 2.0 نمرهٔ شدت ۱۵‌نقطه‌ای برای آن ثبت نشده است.",
-          "url": "https://www.flavoractiv.coffee/alm"
+          "url": "https://www.flavoractiv.coffee/alm",
+          "intensityNoteEn": "This FlavorActiV standard is a validated qualitative reference in WCR Sensory Lexicon 2.0, without a recorded 15-point intensity score."
         }
       ],
       "childrenIds": []
@@ -4329,7 +4382,8 @@
         "sweet__vanillin",
         "sweet__overall-sweet",
         "sweet__sweet-aromatics"
-      ]
+      ],
+      "crossRefNoteEn": "Also cross-referenced in the Sweet section (p. 45) back to the \"Taste Basics\" entry on page 14."
     },
     {
       "id": "sweet__brown-sugar",
@@ -4658,7 +4712,8 @@
           "preparationFa": "طبق دستورالعمل روی بسته‌بندی FlavorActiV آماده شود.",
           "preparationEn": "Prepare according to FlavorActiV package instructions.",
           "intensityNoteFa": "این نمونهٔ مرجع FlavorActiV به‌عنوان بازنمایی کیفی معتبر تأیید شده، اما در واژه‌نامهٔ WCR 2.0 نمرهٔ شدت ۱۵‌نقطه‌ای برای آن ثبت نشده است.",
-          "url": "https://www.flavoractiv.coffee/van"
+          "url": "https://www.flavoractiv.coffee/van",
+          "intensityNoteEn": "This FlavorActiV standard is a validated qualitative reference in WCR Sensory Lexicon 2.0, without a recorded 15-point intensity score."
         }
       ],
       "childrenIds": [],

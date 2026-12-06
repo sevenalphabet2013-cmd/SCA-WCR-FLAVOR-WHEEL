@@ -1,5 +1,6 @@
 import rawDataset from '../data/flavorWheelData.json';
 import type {
+  AppLanguage,
   CvaTrainingSection,
   FlavorWheelDataset,
   MatchStatus,
@@ -41,6 +42,13 @@ export function normalizeSearchText(input: string): string {
 export function toPersianDigits(value: number | string): string {
   const persianDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
   return String(value).replace(/\d/g, (d) => persianDigits[Number(d)] ?? d);
+}
+
+/**
+ * Formats numbers using Persian numerals in 'fa' mode and standard ASCII digits in 'en' mode.
+ */
+export function formatLocaleDigits(value: number | string, lang: AppLanguage): string {
+  return lang === 'fa' ? toPersianDigits(value) : String(value);
 }
 
 /**
@@ -110,8 +118,9 @@ export function searchDescriptors(
       const en = normalizeSearchText(item.enName);
       const wcr = normalizeSearchText(item.wcrEntryName ?? '');
       const defFa = normalizeSearchText(item.definitionFa ?? '');
+      const defEn = normalizeSearchText(item.definitionEn ?? '');
 
-      const haystack = `${fa} ${en} ${wcr} ${pathFa} ${pathEn} ${defFa}`;
+      const haystack = `${fa} ${en} ${wcr} ${pathFa} ${pathEn} ${defFa} ${defEn}`;
       if (!tokens.every((t) => haystack.includes(t))) {
         return null;
       }
@@ -155,7 +164,19 @@ export function getOfficialPdfUrl(page: number | null): string {
   return `${base}#page=${page}`;
 }
 
-export function getMatchStatusLabelFa(status: MatchStatus): string {
+export function getMatchStatusLabel(status: MatchStatus, lang: AppLanguage): string {
+  if (lang === 'en') {
+    switch (status) {
+      case 'exact':
+        return 'Exact match in WCR 2.0';
+      case 'mapped':
+        return 'Semantic match (alternate WCR title)';
+      case 'category_only':
+        return 'Category header (no standalone lexicon entry)';
+      case 'needs_review':
+        return 'Needs review (ambiguous match)';
+    }
+  }
   switch (status) {
     case 'exact':
       return 'تطبیق مستقیم با WCR 2.0';
@@ -168,7 +189,21 @@ export function getMatchStatusLabelFa(status: MatchStatus): string {
   }
 }
 
-export function getRingLabelFa(ring: 1 | 2 | 3): string {
+export function getMatchStatusLabelFa(status: MatchStatus): string {
+  return getMatchStatusLabel(status, 'fa');
+}
+
+export function getRingLabel(ring: 1 | 2 | 3, lang: AppLanguage): string {
+  if (lang === 'en') {
+    switch (ring) {
+      case 1:
+        return 'Inner ring (Primary category)';
+      case 2:
+        return 'Middle ring';
+      case 3:
+        return 'Outer ring (Specific descriptor)';
+    }
+  }
   switch (ring) {
     case 1:
       return 'حلقهٔ داخلی (دستهٔ اصلی)';
@@ -177,6 +212,10 @@ export function getRingLabelFa(ring: 1 | 2 | 3): string {
     case 3:
       return 'حلقهٔ بیرونی (توصیفگر دقیق)';
   }
+}
+
+export function getRingLabelFa(ring: 1 | 2 | 3): string {
+  return getRingLabel(ring, 'fa');
 }
 
 export interface ResolvedCvaTraining {
@@ -218,7 +257,17 @@ export function getOfficialCvaExamplesUrl(): string {
   return flavorWheelDataset.officialCvaExamplesUrl ?? OFFICIAL_CVA_EXAMPLES_URL;
 }
 
-export function getReferenceTypeLabelFa(type: string): string {
+export function getReferenceTypeLabel(type: string, lang: AppLanguage): string {
+  if (lang === 'en') {
+    switch (type) {
+      case 'Aroma':
+        return 'Aroma';
+      case 'Flavor':
+        return 'Flavor';
+      default:
+        return 'Validated Quality Reference (no intensity score)';
+    }
+  }
   switch (type) {
     case 'Aroma':
       return 'عطر (Aroma)';
@@ -227,6 +276,10 @@ export function getReferenceTypeLabelFa(type: string): string {
     default:
       return 'مرجع کیفی تأییدشده (بدون نمرهٔ شدت)';
   }
+}
+
+export function getReferenceTypeLabelFa(type: string): string {
+  return getReferenceTypeLabel(type, 'fa');
 }
 
 /**
@@ -292,9 +345,29 @@ export function validateWheelDataset(dataset: FlavorWheelDataset): string[] {
         errors.push(`Empty cvaExamples array on ${d.id}`);
       }
       for (const ex of d.cvaExamples.examples) {
-        if (!ex.nameEn || !ex.nameFa || !ex.preparationFa) {
+        if (!ex.nameEn || !ex.nameFa || !ex.preparationFa || !ex.preparationEn) {
           errors.push(`Incomplete CVA example entry on ${d.id}`);
         }
+      }
+    }
+
+    if (d.statusNoteFa && !d.statusNoteEn) {
+      errors.push(`Missing statusNoteEn on ${d.id}`);
+    }
+    if (d.reviewNoteFa && !d.reviewNoteEn) {
+      errors.push(`Missing reviewNoteEn on ${d.id}`);
+    }
+    if (d.crossRefNoteFa && !d.crossRefNoteEn) {
+      errors.push(`Missing crossRefNoteEn on ${d.id}`);
+    }
+    for (const ref of d.references) {
+      if (ref.intensityNoteFa && !ref.intensityNoteEn) {
+        errors.push(`Missing intensityNoteEn on ${d.id}`);
+      }
+    }
+    for (const cand of d.candidateWcrEntries ?? []) {
+      if (cand.reasonFa && !cand.reasonEn) {
+        errors.push(`Missing candidate reasonEn on ${d.id}`);
       }
     }
   }

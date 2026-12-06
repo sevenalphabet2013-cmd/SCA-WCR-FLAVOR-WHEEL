@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AlertTriangle, Disc3, ListTree } from 'lucide-react';
 import { DescriptorCard } from './components/DescriptorCard';
 import { HierarchyExplorer } from './components/HierarchyExplorer';
@@ -6,19 +6,50 @@ import { InteractiveWheel } from './components/InteractiveWheel';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { ReviewQueuePanel } from './components/ReviewQueuePanel';
 import { TopHeader, type WorkspaceTab } from './components/TopHeader';
+import type { AppLanguage } from './types/flavorWheel';
 import {
   descriptorById,
+  formatLocaleDigits,
   getDescriptorsByStatus,
-  toPersianDigits,
 } from './utils/wheelData';
 
+const LANG_STORAGE_KEY = 'kia-wheel-lang';
+
+function resolveInitialLanguage(): AppLanguage {
+  if (typeof window === 'undefined') return 'fa';
+  const param = new URLSearchParams(window.location.search).get('lang');
+  if (param === 'en' || param === 'fa') return param;
+  try {
+    const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
+    if (saved === 'en' || saved === 'fa') return saved;
+  } catch {
+    // Ignore storage access errors in restricted webviews
+  }
+  return 'fa';
+}
+
 export default function App() {
+  const [lang, setLang] = useState<AppLanguage>(resolveInitialLanguage);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('wheel');
   const detailPanelRef = useRef<HTMLDivElement | null>(null);
 
+  const isFa = lang === 'fa';
   const selectedDescriptor = selectedId ? descriptorById.get(selectedId) ?? null : null;
   const reviewCount = getDescriptorsByStatus('needs_review').length;
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = isFa ? 'rtl' : 'ltr';
+    document.title = isFa
+      ? 'چرخهٔ طعمی قهوه‌آزمایان | آکادمی کیا'
+      : "Coffee Taster's Flavor Wheel | Kia Academy";
+    try {
+      window.localStorage.setItem(LANG_STORAGE_KEY, lang);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [lang, isFa]);
 
   const scrollToDetailCard = () => {
     requestAnimationFrame(() => {
@@ -37,8 +68,13 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F5F1] text-[#1F1C18] pb-16 md:pb-0">
+    <div
+      dir={isFa ? 'rtl' : 'ltr'}
+      className="min-h-screen flex flex-col bg-[#F6F5F1] text-[#1F1C18] pb-16 md:pb-0"
+    >
       <TopHeader
+        lang={lang}
+        onChangeLang={setLang}
         activeTab={activeTab}
         onChangeTab={setActiveTab}
         reviewCount={reviewCount}
@@ -49,23 +85,38 @@ export default function App() {
         <div className="mb-4 sm:mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
           <div>
             <h1 className="text-lg sm:text-2xl font-bold text-[#1F1C18] tracking-tight text-balance">
-              چرخهٔ طعمی قهوه‌آزمایان
+              {isFa ? 'چرخهٔ طعمی قهوه‌آزمایان' : "Coffee Taster's Flavor Wheel"}
             </h1>
             <p className="mt-0.5 text-xs sm:text-sm text-[#5C564E] leading-relaxed">
-              پیش‌نمایش آموزشی آکادمی کیا بر پایهٔ{' '}
-              <span className="font-en font-medium text-[#2A2622]">SCA Flavor Wheel</span> و{' '}
-              <span className="font-en font-medium text-[#2A2622]">WCR Sensory Lexicon 2.0</span>
+              {isFa ? (
+                <>
+                  پیش‌نمایش آموزشی آکادمی کیا بر پایهٔ{' '}
+                  <span className="font-en font-medium text-[#2A2622]">SCA Flavor Wheel</span> و{' '}
+                  <span className="font-en font-medium text-[#2A2622]">
+                    WCR Sensory Lexicon 2.0
+                  </span>
+                </>
+              ) : (
+                <>
+                  Kia Academy interactive reference based on the{' '}
+                  <span className="font-medium text-[#2A2622]">SCA Flavor Wheel</span> &amp;{' '}
+                  <span className="font-medium text-[#2A2622]">WCR Sensory Lexicon 2.0</span>
+                </>
+              )}
             </p>
           </div>
 
           <p className="text-xs text-[#6B655D] tabular-nums hidden sm:block">
-            ۱۱۰ بلوک تعاملی در ۳ حلقه · دادهٔ JSON قابل‌ویرایش
+            {isFa
+              ? '۱۱۰ بلوک تعاملی در ۳ حلقه · دادهٔ JSON قابل‌ویرایش'
+              : '110 interactive blocks across 3 rings · Editable JSON dataset'}
           </p>
         </div>
 
         {/* Review Queue View */}
         {activeTab === 'review' ? (
           <ReviewQueuePanel
+            lang={lang}
             onSelectDescriptor={(id) => handleSelectDescriptor(id, true)}
           />
         ) : (
@@ -78,13 +129,14 @@ export default function App() {
               }`}
             >
               <InteractiveWheel
+                lang={lang}
                 selectedId={selectedId}
                 onSelect={(id) => handleSelectDescriptor(id, false)}
                 onJumpToCard={scrollToDetailCard}
               />
             </div>
 
-            {/* Right/Side Inspector Column: Detail Card or Explorer */}
+            {/* Side Inspector Column: Detail Card or Explorer */}
             <div
               ref={detailPanelRef}
               className="lg:col-span-6 xl:col-span-6 space-y-5 scroll-mt-20"
@@ -93,7 +145,7 @@ export default function App() {
               <div className="hidden lg:flex items-center justify-between gap-3">
                 <div
                   role="tablist"
-                  aria-label="نمای پنل اطلاعات"
+                  aria-label={isFa ? 'نمای پنل اطلاعات' : 'Inspector panel view'}
                   className="inline-flex items-center p-1 bg-[#EAE7DF] rounded-xl"
                 >
                   <button
@@ -107,7 +159,7 @@ export default function App() {
                         : 'text-[#5C564E] hover:text-[#1F1C18]'
                     }`}
                   >
-                    کارت توصیفگر
+                    {isFa ? 'کارت توصیفگر' : 'Descriptor Card'}
                   </button>
                   <button
                     type="button"
@@ -120,7 +172,7 @@ export default function App() {
                         : 'text-[#5C564E] hover:text-[#1F1C18]'
                     }`}
                   >
-                    جست‌وجو و فهرست سلسله‌مراتبی
+                    {isFa ? 'جست‌وجو و فهرست سلسله‌مراتبی' : 'Search & Hierarchy'}
                   </button>
                 </div>
 
@@ -130,27 +182,32 @@ export default function App() {
                     onClick={() => setActiveTab('wheel')}
                     className="text-xs font-medium text-[#1B6B4A] hover:underline underline-offset-4"
                   >
-                    بازگشت به کارت «{selectedDescriptor.faName}»
+                    {isFa
+                      ? `بازگشت به کارت «${selectedDescriptor.faName}»`
+                      : `Back to “${selectedDescriptor.enName}”`}
                   </button>
                 )}
               </div>
 
               {activeTab === 'explorer' ? (
                 <HierarchyExplorer
+                  lang={lang}
                   selectedId={selectedId}
                   onSelect={(id) => handleSelectDescriptor(id, true)}
                 />
               ) : (
                 <>
                   <DescriptorCard
+                    lang={lang}
                     descriptor={selectedDescriptor}
                     onSelect={(id) => handleSelectDescriptor(id, false)}
                     onOpenReviewQueue={() => setActiveTab('review')}
                   />
 
-                  {/* Compact quick-access search & hierarchy right below card on desktop & mobile */}
+                  {/* Compact quick-access search & hierarchy right below card */}
                   <div className="hidden sm:block">
                     <HierarchyExplorer
+                      lang={lang}
                       selectedId={selectedId}
                       onSelect={(id) => handleSelectDescriptor(id, false)}
                       compact
@@ -163,9 +220,9 @@ export default function App() {
         )}
       </main>
 
-      {/* Mobile Compact Bottom Navigation Bar (52px -> combined sticky height ~12.8% of 844px mobile viewport) */}
+      {/* Mobile Compact Bottom Navigation Bar */}
       <nav
-        aria-label="ناوبری موبایل"
+        aria-label={isFa ? 'ناوبری موبایل' : 'Mobile navigation'}
         className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E4E1D8]"
       >
         <div className="grid grid-cols-3 h-[54px]">
@@ -178,7 +235,7 @@ export default function App() {
             }`}
           >
             <Disc3 className="w-5 h-5" aria-hidden="true" />
-            <span>چرخهٔ طعمی</span>
+            <span>{isFa ? 'چرخهٔ طعمی' : 'Flavor Wheel'}</span>
           </button>
 
           <button
@@ -190,7 +247,7 @@ export default function App() {
             }`}
           >
             <ListTree className="w-5 h-5" aria-hidden="true" />
-            <span>جست‌وجو و فهرست</span>
+            <span>{isFa ? 'جست‌وجو و فهرست' : 'Search & List'}</span>
           </button>
 
           <button
@@ -202,12 +259,16 @@ export default function App() {
             }`}
           >
             <AlertTriangle className="w-5 h-5" aria-hidden="true" />
-            <span>بازبینی ({toPersianDigits(reviewCount)})</span>
+            <span>
+              {isFa
+                ? `بازبینی (${formatLocaleDigits(reviewCount, 'fa')})`
+                : `Review (${reviewCount})`}
+            </span>
           </button>
         </div>
       </nav>
 
-      <OfflineIndicator />
+      <OfflineIndicator lang={lang} />
     </div>
   );
 }

@@ -1,12 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDown, Focus, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react';
-import type { WheelDescriptor } from '../types/flavorWheel';
+import type { AppLanguage, WheelDescriptor } from '../types/flavorWheel';
 import {
   descriptorById,
   flavorWheelDataset,
+  formatLocaleDigits,
   getBreadcrumbPath,
   getLineageIds,
-  toPersianDigits,
 } from '../utils/wheelData';
 import {
   cameraToViewBox,
@@ -31,6 +31,7 @@ interface InteractiveWheelProps {
   selectedId: string | null;
   onSelect: (id: string) => void;
   onJumpToCard?: () => void;
+  lang: AppLanguage;
 }
 
 function isCompactViewport(): boolean {
@@ -41,7 +42,9 @@ export function InteractiveWheel({
   selectedId,
   onSelect,
   onJumpToCard,
+  lang,
 }: InteractiveWheelProps) {
+  const isFa = lang === 'fa';
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [focusedId, setFocusedId] = useState<string | null>(null);
   const [camera, setCamera] = useState<WheelCamera>(DEFAULT_WHEEL_CAMERA);
@@ -182,8 +185,9 @@ export function InteractiveWheel({
           : visualPath;
 
       const breadcrumb = getBreadcrumbPath(d.id);
-      const pathTextFa = breadcrumb.map((b) => b.faName).join(' ← ');
-      const ariaLabel = `${d.faName} (${d.enName}) — مسیر: ${pathTextFa}`;
+      const ariaLabel = isFa
+        ? `${d.faName} (${d.enName}) — مسیر: ${breadcrumb.map((b) => b.faName).join(' ← ')}`
+        : `${d.enName} — Path: ${breadcrumb.map((b) => b.enName).join(' → ')}`;
 
       return {
         descriptor: d,
@@ -192,7 +196,7 @@ export function InteractiveWheel({
         ariaLabel,
       };
     });
-  }, [descriptors, wheelImage, cx, cy]);
+  }, [descriptors, wheelImage, cx, cy, isFa]);
 
   const focusDescriptor = useCallback(
     (descriptorId: string, preserveHigherZoom = false) => {
@@ -416,7 +420,7 @@ export function InteractiveWheel({
 
   return (
     <section
-      aria-label="چرخهٔ طعمی قهوه‌آزمایان SCA"
+      aria-label={isFa ? 'چرخهٔ طعمی قهوه‌آزمایان SCA' : "SCA Coffee Taster's Flavor Wheel"}
       className="bg-[#CDD1D0] border border-[#D8D6CE] rounded-2xl overflow-hidden flex flex-col"
     >
       {/* Top Wheel Toolbar */}
@@ -429,18 +433,30 @@ export function InteractiveWheel({
                 style={{ backgroundColor: activePreview.color }}
                 aria-hidden="true"
               />
-              <span className="font-semibold text-[#1F1C18] truncate">
-                {activePreview.faName}
-              </span>
-              <span aria-hidden="true" className="hidden sm:inline">
-                ·
-              </span>
-              <span className="font-en text-[#5C564E] truncate hidden sm:inline">
-                {activePreview.enName}
-              </span>
+              {isFa ? (
+                <>
+                  <span className="font-semibold text-[#1F1C18] truncate">
+                    {activePreview.faName}
+                  </span>
+                  <span aria-hidden="true" className="hidden sm:inline">
+                    ·
+                  </span>
+                  <span className="font-en text-[#5C564E] truncate hidden sm:inline">
+                    {activePreview.enName}
+                  </span>
+                </>
+              ) : (
+                <span className="font-semibold text-[#1F1C18] truncate">
+                  {activePreview.enName}
+                </span>
+              )}
             </>
           ) : (
-            <span className="truncate">برای زوم و مشاهده، یک دسته را لمس کنید</span>
+            <span className="truncate">
+              {isFa
+                ? 'برای زوم و مشاهده، یک دسته را لمس کنید'
+                : 'Tap any category to zoom & explore'}
+            </span>
           )}
         </div>
 
@@ -451,7 +467,7 @@ export function InteractiveWheel({
               onClick={onJumpToCard}
               className="lg:hidden min-h-[36px] px-2.5 text-xs font-semibold text-[#1B6B4A] bg-[#1B6B4A]/10 hover:bg-[#1B6B4A]/15 rounded-lg inline-flex items-center gap-1 whitespace-nowrap transition-colors"
             >
-              <span>توضیح</span>
+              <span>{isFa ? 'توضیح' : 'Details'}</span>
               <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           )}
@@ -459,8 +475,8 @@ export function InteractiveWheel({
             <button
               type="button"
               onClick={handleFocusSelectedWedge}
-              title="بزرگ‌نمایی روی بخش انتخاب‌شده"
-              aria-label="بزرگ‌نمایی روی بخش انتخاب‌شده"
+              title={isFa ? 'بزرگ‌نمایی روی بخش انتخاب‌شده' : 'Focus selected descriptor'}
+              aria-label={isFa ? 'بزرگ‌نمایی روی بخش انتخاب‌شده' : 'Focus selected descriptor'}
               className="hidden sm:inline-flex min-h-[36px] min-w-[36px] px-2 items-center justify-center rounded-lg text-[#4A453E] hover:text-[#1F1C18] hover:bg-black/5 transition-colors focus-visible:outline-2 focus-visible:outline-[#1B6B4A]"
             >
               <Focus className="w-4 h-4" aria-hidden="true" />
@@ -470,8 +486,8 @@ export function InteractiveWheel({
             type="button"
             onClick={handleZoomOut}
             disabled={!isZoomed}
-            title="کوچک‌نمایی"
-            aria-label="کوچک‌نمایی چرخه"
+            title={isFa ? 'کوچک‌نمایی' : 'Zoom out'}
+            aria-label={isFa ? 'کوچک‌نمایی چرخه' : 'Zoom out wheel'}
             className="min-h-[36px] min-w-[36px] inline-flex items-center justify-center rounded-lg text-[#4A453E] hover:text-[#1F1C18] hover:bg-black/5 disabled:opacity-35 disabled:pointer-events-none transition-colors focus-visible:outline-2 focus-visible:outline-[#1B6B4A]"
           >
             <ZoomOut className="w-4 h-4" aria-hidden="true" />
@@ -480,14 +496,15 @@ export function InteractiveWheel({
             data-testid="wheel-zoom-readout"
             className="text-xs font-medium text-[#5C564E] tabular-nums w-9 sm:w-10 text-center select-none"
           >
-            {toPersianDigits(Math.round(zoom * 100))}٪
+            {formatLocaleDigits(Math.round(zoom * 100), lang)}
+            {isFa ? '٪' : '%'}
           </span>
           <button
             type="button"
             onClick={handleZoomIn}
             disabled={zoom >= MAX_WHEEL_ZOOM - 0.02}
-            title="بزرگ‌نمایی"
-            aria-label="بزرگ‌نمایی چرخه"
+            title={isFa ? 'بزرگ‌نمایی' : 'Zoom in'}
+            aria-label={isFa ? 'بزرگ‌نمایی چرخه' : 'Zoom in wheel'}
             className="min-h-[36px] min-w-[36px] inline-flex items-center justify-center rounded-lg text-[#4A453E] hover:text-[#1F1C18] hover:bg-black/5 disabled:opacity-35 disabled:pointer-events-none transition-colors focus-visible:outline-2 focus-visible:outline-[#1B6B4A]"
           >
             <ZoomIn className="w-4 h-4" aria-hidden="true" />
@@ -496,8 +513,8 @@ export function InteractiveWheel({
             <button
               type="button"
               onClick={handleResetView}
-              title="بازنشانی نما"
-              aria-label="بازنشانی بزرگ‌نمایی چرخه"
+              title={isFa ? 'بازنشانی نما' : 'Reset view'}
+              aria-label={isFa ? 'بازنشانی بزرگ‌نمایی چرخه' : 'Reset wheel zoom'}
               className="hidden sm:inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg text-[#4A453E] hover:text-[#1F1C18] hover:bg-black/5 transition-colors focus-visible:outline-2 focus-visible:outline-[#1B6B4A]"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
@@ -520,8 +537,10 @@ export function InteractiveWheel({
         }`}
       >
         {imageError && (
-          <div className="absolute inset-0 flex items-center justify-center bg-[#CDD1D0] text-sm text-[#4A453E] pointer-events-none">
-            تصویر اصلی چرخه در دسترس نیست؛ ناحیه‌های تعاملی همچنان فعال هستند.
+          <div className="absolute inset-0 flex items-center justify-center bg-[#CDD1D0] text-sm text-[#4A453E] pointer-events-none px-4 text-center">
+            {isFa
+              ? 'تصویر اصلی چرخه در دسترس نیست؛ ناحیه‌های تعاملی همچنان فعال هستند.'
+              : 'Original wheel image is unavailable; interactive sectors remain active.'}
           </div>
         )}
 
@@ -531,7 +550,11 @@ export function InteractiveWheel({
           viewBox={initialViewBoxRef.current}
           className="w-full h-full block"
           role="group"
-          aria-label="ناحیه‌های تعاملی چرخهٔ طعمی قهوه‌آزمایان از حلقهٔ داخلی تا بیرونی"
+          aria-label={
+            isFa
+              ? 'ناحیه‌های تعاملی چرخهٔ طعمی قهوه‌آزمایان از حلقهٔ داخلی تا بیرونی'
+              : "Interactive SCA Coffee Taster's Flavor Wheel sectors from inner to outer ring"
+          }
         >
           {/* Authentic High-Resolution SCA Coffee Taster's Flavor Wheel Artwork */}
           {!imageError && (
@@ -635,55 +658,102 @@ export function InteractiveWheel({
                 strokeWidth={1.2}
               />
               {activePreview ? (
-                <>
-                  <circle
-                    cx={cx}
-                    cy={cy - 34}
-                    r={9}
-                    fill={activePreview.color}
-                    stroke="rgba(0,0,0,0.2)"
-                    strokeWidth={1}
-                  />
-                  <text
-                    x={cx}
-                    y={cy - 4}
-                    textAnchor="middle"
-                    fill="#1F1C18"
-                    fontSize={activePreview.faName.length > 16 ? 13 : 16}
-                    fontWeight="700"
-                    style={{ fontFamily: 'var(--font-fa)' }}
-                  >
-                    {activePreview.faName.length > 20
-                      ? `${activePreview.faName.slice(0, 19)}…`
-                      : activePreview.faName}
-                  </text>
-                  <text
-                    x={cx}
-                    y={cy + 20}
-                    textAnchor="middle"
-                    fill="#5C564E"
-                    fontSize={activePreview.enName.length > 15 ? 11 : 13}
-                    fontWeight="600"
-                    style={{ fontFamily: 'var(--font-en)', direction: 'ltr' }}
-                  >
-                    {activePreview.enName}
-                  </text>
-                  <text
-                    x={cx}
-                    y={cy + 44}
-                    textAnchor="middle"
-                    fill="#7A736A"
-                    fontSize={11}
-                    style={{ fontFamily: 'var(--font-fa)' }}
-                  >
-                    {activePreview.page !== null
-                      ? `صفحهٔ ${toPersianDigits(activePreview.page)} WCR`
-                      : activePreview.matchStatus === 'needs_review'
-                      ? 'نیازمند بازبینی'
-                      : 'عنوان دسته'}
-                  </text>
-                </>
-              ) : (
+                isFa ? (
+                  <>
+                    <circle
+                      cx={cx}
+                      cy={cy - 34}
+                      r={9}
+                      fill={activePreview.color}
+                      stroke="rgba(0,0,0,0.2)"
+                      strokeWidth={1}
+                    />
+                    <text
+                      x={cx}
+                      y={cy - 4}
+                      textAnchor="middle"
+                      fill="#1F1C18"
+                      fontSize={activePreview.faName.length > 16 ? 13 : 16}
+                      fontWeight="700"
+                      style={{ fontFamily: 'var(--font-fa)' }}
+                    >
+                      {activePreview.faName.length > 20
+                        ? `${activePreview.faName.slice(0, 19)}…`
+                        : activePreview.faName}
+                    </text>
+                    <text
+                      x={cx}
+                      y={cy + 20}
+                      textAnchor="middle"
+                      fill="#5C564E"
+                      fontSize={activePreview.enName.length > 15 ? 11 : 13}
+                      fontWeight="600"
+                      style={{ fontFamily: 'var(--font-en)', direction: 'ltr' }}
+                    >
+                      {activePreview.enName}
+                    </text>
+                    <text
+                      x={cx}
+                      y={cy + 44}
+                      textAnchor="middle"
+                      fill="#7A736A"
+                      fontSize={11}
+                      style={{ fontFamily: 'var(--font-fa)' }}
+                    >
+                      {activePreview.page !== null
+                        ? `صفحهٔ ${formatLocaleDigits(activePreview.page, lang)} WCR`
+                        : activePreview.matchStatus === 'needs_review'
+                        ? 'نیازمند بازبینی'
+                        : 'عنوان دسته'}
+                    </text>
+                  </>
+                ) : (
+                  <>
+                    <circle
+                      cx={cx}
+                      cy={cy - 32}
+                      r={9}
+                      fill={activePreview.color}
+                      stroke="rgba(0,0,0,0.2)"
+                      strokeWidth={1}
+                    />
+                    <text
+                      x={cx}
+                      y={cy + 4}
+                      textAnchor="middle"
+                      fill="#1F1C18"
+                      fontSize={
+                        activePreview.enName.length > 16
+                          ? 12
+                          : activePreview.enName.length > 11
+                          ? 14
+                          : 16
+                      }
+                      fontWeight="700"
+                      style={{ fontFamily: 'var(--font-en)', direction: 'ltr' }}
+                    >
+                      {activePreview.enName.length > 20
+                        ? `${activePreview.enName.slice(0, 19)}…`
+                        : activePreview.enName}
+                    </text>
+                    <text
+                      x={cx}
+                      y={cy + 30}
+                      textAnchor="middle"
+                      fill="#5C564E"
+                      fontSize={11}
+                      fontWeight="500"
+                      style={{ fontFamily: 'var(--font-en)', direction: 'ltr' }}
+                    >
+                      {activePreview.page !== null
+                        ? `WCR p. ${activePreview.page}`
+                        : activePreview.matchStatus === 'needs_review'
+                        ? 'Needs review'
+                        : 'Category header'}
+                    </text>
+                  </>
+                )
+              ) : isFa ? (
                 <>
                   <text
                     x={cx}
@@ -718,6 +788,41 @@ export function InteractiveWheel({
                     یک بلوک انتخاب کنید
                   </text>
                 </>
+              ) : (
+                <>
+                  <text
+                    x={cx}
+                    y={cy - 18}
+                    textAnchor="middle"
+                    fill="#1F1C18"
+                    fontSize={13}
+                    fontWeight="700"
+                    style={{ fontFamily: 'var(--font-en)', direction: 'ltr' }}
+                  >
+                    Coffee Taster&apos;s
+                  </text>
+                  <text
+                    x={cx}
+                    y={cy + 3}
+                    textAnchor="middle"
+                    fill="#1F1C18"
+                    fontSize={13}
+                    fontWeight="700"
+                    style={{ fontFamily: 'var(--font-en)', direction: 'ltr' }}
+                  >
+                    Flavor Wheel
+                  </text>
+                  <text
+                    x={cx}
+                    y={cy + 27}
+                    textAnchor="middle"
+                    fill="#5C564E"
+                    fontSize={11}
+                    style={{ fontFamily: 'var(--font-en)', direction: 'ltr' }}
+                  >
+                    Select a block
+                  </text>
+                </>
               )}
             </g>
           </svg>
@@ -729,11 +834,11 @@ export function InteractiveWheel({
             onClick={handleResetView}
             onPointerDown={(e) => e.stopPropagation()}
             onTouchStart={(e) => e.stopPropagation()}
-            aria-label="بازگشت به نمای کل چرخه"
-            className="absolute bottom-3 left-3 z-10 min-h-[40px] px-3 py-1.5 inline-flex items-center gap-1.5 rounded-xl bg-white/92 backdrop-blur-md border border-[#D8D6CE] shadow-sm text-xs font-semibold text-[#1F1C18] hover:bg-white active:scale-[0.98] transition-all focus-visible:outline-2 focus-visible:outline-[#1B6B4A]"
+            aria-label={isFa ? 'بازگشت به نمای کل چرخه' : 'Reset to full wheel view'}
+            className="absolute bottom-3 end-3 z-10 min-h-[40px] px-3 py-1.5 inline-flex items-center gap-1.5 rounded-xl bg-white/92 backdrop-blur-md border border-[#D8D6CE] shadow-sm text-xs font-semibold text-[#1F1C18] hover:bg-white active:scale-[0.98] transition-all focus-visible:outline-2 focus-visible:outline-[#1B6B4A]"
           >
             <RotateCcw className="w-3.5 h-3.5 text-[#1B6B4A]" aria-hidden="true" />
-            <span>نمای کل چرخه</span>
+            <span>{isFa ? 'نمای کل چرخه' : 'Full wheel'}</span>
           </button>
         )}
       </div>
@@ -741,13 +846,26 @@ export function InteractiveWheel({
       {/* Subtle Footer Attribution & Gesture / Keyboard Hint */}
       <div className="px-3 sm:px-4 py-2 bg-white/80 border-t border-[#DCDAD2] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#6B655D]">
         <span className="sm:hidden">
-          لمس دسته برای زوم خودکار · دو انگشت برای زوم و جابه‌جایی
+          {isFa
+            ? 'لمس دسته برای زوم خودکار · دو انگشت برای زوم و جابه‌جایی'
+            : 'Tap a sector to zoom · Pinch with two fingers to zoom & pan'}
         </span>
         <span className="hidden sm:inline">
-          ناوبری صفحه‌کلید: کلیدهای <span className="font-en font-medium">Tab</span>، جهت‌نماها و{' '}
-          <span className="font-en font-medium">Enter</span>
+          {isFa ? (
+            <>
+              ناوبری صفحه‌کلید: کلیدهای <span className="font-en font-medium">Tab</span>، جهت‌نماها
+              و <span className="font-en font-medium">Enter</span>
+            </>
+          ) : (
+            <>
+              Keyboard navigation: <span className="font-medium">Tab</span>, Arrow keys &amp;{' '}
+              <span className="font-medium">Enter</span>
+            </>
+          )}
         </span>
-        <span className="font-en text-[#7A736A]">SCA &amp; WCR Coffee Taster&apos;s Flavor Wheel v.2</span>
+        <span className="font-en text-[#7A736A]">
+          SCA &amp; WCR Coffee Taster&apos;s Flavor Wheel v.2
+        </span>
       </div>
     </section>
   );

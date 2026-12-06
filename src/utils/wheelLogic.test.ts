@@ -3,8 +3,12 @@ import assert from 'node:assert/strict';
 import {
   flavorWheelDataset,
   descriptorById,
+  formatLocaleDigits,
   getBreadcrumbPath,
   getChildren,
+  getMatchStatusLabel,
+  getReferenceTypeLabel,
+  getRingLabel,
   searchDescriptors,
   getDescriptorsByStatus,
   getOfficialPdfUrl,
@@ -229,6 +233,34 @@ test('cameraToViewBox maps zoom and clamped pan accurately inside [0, viewBoxSiz
   assert.ok(lemonVb.x >= -0.001 && lemonVb.x + lemonVb.width <= 1000.001);
   assert.ok(lemonVb.y >= -0.001 && lemonVb.y + lemonVb.height <= 1000.001);
   assert.ok(lemonVb.x + lemonVb.width / 2 > 500, 'Lemon viewBox center should lie on the right half');
+});
+
+test('bilingual Persian/English helpers, English definition search, and editorial notes are complete', () => {
+  assert.equal(formatLocaleDigits(21, 'fa'), '۲۱');
+  assert.equal(formatLocaleDigits(21, 'en'), '21');
+
+  assert.equal(getMatchStatusLabel('exact', 'en'), 'Exact match in WCR 2.0');
+  assert.equal(getMatchStatusLabel('exact', 'fa'), 'تطبیق مستقیم با WCR 2.0');
+  assert.equal(getRingLabel(1, 'en'), 'Inner ring (Primary category)');
+  assert.equal(getRingLabel(3, 'fa'), 'حلقهٔ بیرونی (توصیفگر دقیق)');
+  assert.equal(getReferenceTypeLabel('Aroma', 'en'), 'Aroma');
+  assert.equal(getReferenceTypeLabel('Flavor', 'fa'), 'طعم (Flavor)');
+
+  // English definition search finds Black Tea via its WCR 2.0 English definition
+  const blackTeaMatches = searchDescriptors('oxidization');
+  assert.ok(
+    blackTeaMatches.some((d) => d.id === 'floral__black-tea'),
+    'searching English definition keyword "oxidization" should find Black Tea'
+  );
+
+  // Ambiguous review entries carry English notes & candidate reasons alongside Persian
+  const reviewItems = getDescriptorsByStatus('needs_review');
+  for (const item of reviewItems) {
+    assert.ok(item.reviewNoteEn && item.reviewNoteEn.length > 20, `${item.id} needs reviewNoteEn`);
+    for (const cand of item.candidateWcrEntries ?? []) {
+      assert.ok(cand.reasonEn && cand.reasonEn.length > 10, `${item.id} candidate needs reasonEn`);
+    }
+  }
 });
 
 
