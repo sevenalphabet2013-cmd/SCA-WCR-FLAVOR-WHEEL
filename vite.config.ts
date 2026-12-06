@@ -15,6 +15,7 @@ export default defineConfig(() => {
         includeAssets: [
           'icon.svg',
           'apple-touch-icon.png',
+          'assets/kia-academy-logo.png',
           'assets/flavor-wheel-fa.svg',
           'assets/flavor-wheel-en.svg',
           'fonts/estedad-arabic-wght-normal.woff2',

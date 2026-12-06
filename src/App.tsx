@@ -220,6 +220,68 @@ export default function App() {
         )}
       </main>
 
+      {/* Editorial Credits Footer */}
+      <footer
+        data-testid="app-footer"
+        className="mt-auto border-t border-[#E4E1D8] bg-[#F1EFE9]/80"
+      >
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 text-xs text-[#5C564E]">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-5">
+            <div className="inline-flex items-center gap-2">
+              <img
+                src="/assets/kia-academy-logo.png"
+                alt=""
+                width={20}
+                height={20}
+                className="w-5 h-5 rounded-full shrink-0 object-contain"
+              />
+              <span>
+                {isFa ? (
+                  <>
+                    ایجاد و توسعه توسط:{' '}
+                    <strong className="font-semibold text-[#1F1C18]">رسول ظریفی</strong> در کیا
+                    آکادمی
+                  </>
+                ) : (
+                  <>
+                    Created &amp; Developed by:{' '}
+                    <strong className="font-semibold text-[#1F1C18]">Rasoul Zarifi</strong> at Kia
+                    Academy
+                  </>
+                )}
+              </span>
+            </div>
+
+            <span className="hidden sm:inline text-[#C6C1B6]" aria-hidden="true">
+              |
+            </span>
+
+            <span>
+              {isFa ? (
+                <>
+                  بازبینی و ویرایش نهایی:{' '}
+                  <strong className="font-semibold text-[#1F1C18]">رضا کوثر</strong>
+                </>
+              ) : (
+                <>
+                  Final Review &amp; Editing:{' '}
+                  <strong className="font-semibold text-[#1F1C18]">Reza Kosar</strong>
+                </>
+              )}
+            </span>
+          </div>
+
+          <a
+            href="https://kiaacademy.ir"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-en text-[11px] font-medium text-[#6B655D] hover:text-[#1F1C18] transition-colors self-start sm:self-auto"
+          >
+            kiaacademy.ir
+          </a>
+        </div>
+      </footer>
+
       {/* Mobile Compact Bottom Navigation Bar */}
       <nav
         aria-label={isFa ? 'ناوبری موبایل' : 'Mobile navigation'}

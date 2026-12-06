@@ -25,13 +25,20 @@ export function TopHeader({
   return (
     <header className="sticky top-0 z-30 bg-[#F6F5F1]/95 backdrop-blur-md border-b border-[#E4E1D8]">
       <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-6">
-        {/* Zone 1: Brand Wordmark */}
+        {/* Zone 1: Brand Logo & Wordmark */}
         <button
           type="button"
           onClick={() => onChangeTab('wheel')}
-          className="text-sm sm:text-lg font-bold tracking-tight text-[#1F1C18] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B6B4A] rounded"
+          className="inline-flex items-center gap-2 sm:gap-2.5 text-sm sm:text-lg font-bold tracking-tight text-[#1F1C18] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B6B4A] rounded"
         >
-          {isFa ? 'آکادمی کیا' : 'Kia Academy'}
+          <img
+            src="/assets/kia-academy-logo.png"
+            alt=""
+            width={32}
+            height={32}
+            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full shrink-0 object-contain"
+          />
+          <span>{isFa ? 'کیا آکادمی' : 'Kia Academy'}</span>
         </button>
 
         {/* Zone 2: Desktop Navigation Links */}
