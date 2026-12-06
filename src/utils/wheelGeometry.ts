@@ -228,3 +228,31 @@ export function computePinchCamera(
   };
 }
 
+export interface SvgViewBox {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+/**
+ * Converts a WheelCamera (zoom, panX%, panY%) into an exact SVG viewBox rectangle.
+ * Zooming via native SVG viewBox avoids GPU-layer texture upscaling blur so both
+ * high-DPI artwork and vector SVG files stay razor-sharp at any zoom level.
+ */
+export function cameraToViewBox(camera: WheelCamera, viewBoxSize = 1000): SvgViewBox {
+  const safeZoom = clampWheelZoom(camera.zoom);
+  const clamped = clampCameraPan(camera.panX, camera.panY, safeZoom);
+  const width = viewBoxSize / safeZoom;
+  const height = viewBoxSize / safeZoom;
+  const centerX = viewBoxSize / 2 - (clamped.panX / 100) * viewBoxSize;
+  const centerY = viewBoxSize / 2 - (clamped.panY / 100) * viewBoxSize;
+  return {
+    x: centerX - width / 2,
+    y: centerY - height / 2,
+    width,
+    height,
+  };
+}
+
+

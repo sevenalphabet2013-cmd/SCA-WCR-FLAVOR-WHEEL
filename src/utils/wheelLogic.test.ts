@@ -13,6 +13,7 @@ import {
   validateWheelDataset,
 } from './wheelData';
 import {
+  cameraToViewBox,
   clampCameraPan,
   computePinchCamera,
   computeSectorFocusCamera,
@@ -209,5 +210,26 @@ test('SCA CVA olfactory examples resolve directly on CATA categories and inherit
   assert.ok(spicesCva && spicesCva.source === 'direct');
   assert.equal(spicesCva.cva.mainCategoryEn, 'Spice');
 });
+
+test('cameraToViewBox maps zoom and clamped pan accurately inside [0, viewBoxSize]', () => {
+  const full = cameraToViewBox({ zoom: 1, panX: 0, panY: 0 }, 1000);
+  assert.deepEqual(full, { x: 0, y: 0, width: 1000, height: 1000 });
+
+  // At 2x with max positive pan (+25%) and max negative pan (-25%), viewBox stays flush inside [0, 1000]
+  const corner = cameraToViewBox({ zoom: 2, panX: 50, panY: -50 }, 1000);
+  assert.equal(corner.width, 500);
+  assert.equal(corner.height, 500);
+  assert.equal(corner.x, 0);
+  assert.equal(corner.y, 500);
+
+  // Focusing Lemon keeps viewBox strictly within [0, 1000] and zoomed onto the right half
+  const lemon = descriptorById.get('fruity__citrus-fruit__lemon')!;
+  const lemonCam = computeSectorFocusCamera(lemon, flavorWheelDataset.wheelImage.center, 1000);
+  const lemonVb = cameraToViewBox(lemonCam, 1000);
+  assert.ok(lemonVb.x >= -0.001 && lemonVb.x + lemonVb.width <= 1000.001);
+  assert.ok(lemonVb.y >= -0.001 && lemonVb.y + lemonVb.height <= 1000.001);
+  assert.ok(lemonVb.x + lemonVb.width / 2 > 500, 'Lemon viewBox center should lie on the right half');
+});
+
 
 

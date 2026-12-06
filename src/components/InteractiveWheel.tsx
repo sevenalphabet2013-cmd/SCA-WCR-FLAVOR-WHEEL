@@ -9,6 +9,7 @@ import {
   toPersianDigits,
 } from '../utils/wheelData';
 import {
+  cameraToViewBox,
   clampCameraPan,
   computePinchCamera,
   computeSectorFocusCamera,
@@ -20,6 +21,11 @@ import {
   WHEEL_ZOOM_STEPS,
   type WheelCamera,
 } from '../utils/wheelGeometry';
+
+function formatViewBox(camera: WheelCamera, viewBoxSize: number): string {
+  const vb = cameraToViewBox(camera, viewBoxSize);
+  return `${vb.x.toFixed(2)} ${vb.y.toFixed(2)} ${vb.width.toFixed(2)} ${vb.height.toFixed(2)}`;
+}
 
 interface InteractiveWheelProps {
   selectedId: string | null;
@@ -39,12 +45,15 @@ export function InteractiveWheel({
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [focusedId, setFocusedId] = useState<string | null>(null);
   const [camera, setCamera] = useState<WheelCamera>(DEFAULT_WHEEL_CAMERA);
-  const [isGestureActive, setIsGestureActive] = useState(false);
   const [imageError, setImageError] = useState(false);
 
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const svgRef = useRef<SVGSVGElement | null>(null);
   const wedgeRefs = useRef<Map<string, SVGGElement>>(new Map());
   const cameraRef = useRef<WheelCamera>(DEFAULT_WHEEL_CAMERA);
+  const renderedCameraRef = useRef<WheelCamera>(DEFAULT_WHEEL_CAMERA);
+  const isGestureActiveRef = useRef<boolean>(false);
+  const animFrameRef = useRef<number | null>(null);
   const lastPointerTypeRef = useRef<string>('mouse');
   const suppressClickUntilRef = useRef<number>(0);
 
@@ -87,6 +96,68 @@ export function InteractiveWheel({
   const isZoomed = zoom > 1.02;
   const { wheelImage, descriptors } = flavorWheelDataset;
   const { cx, cy } = { cx: wheelImage.center.x, cy: wheelImage.center.y };
+  const initialViewBoxRef = useRef<string>(
+    formatViewBox(DEFAULT_WHEEL_CAMERA, wheelImage.viewBoxSize)
+  );
+
+  // Drive SVG viewBox directly (instant during pinch/drag, smooth rAF ease-out on click/reset)
+  // so the browser re-rasterizes artwork & vector wedges at full native device resolution.
+  useEffect(() => {
+    const svgEl = svgRef.current;
+    if (!svgEl) return;
+
+    if (animFrameRef.current !== null) {
+      cancelAnimationFrame(animFrameRef.current);
+      animFrameRef.current = null;
+    }
+
+    const from = renderedCameraRef.current;
+    const to = camera;
+    const reducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const delta =
+      Math.abs(to.zoom - from.zoom) +
+      Math.abs(to.panX - from.panX) +
+      Math.abs(to.panY - from.panY);
+
+    if (isGestureActiveRef.current || reducedMotion || delta < 0.001) {
+      renderedCameraRef.current = to;
+      svgEl.setAttribute('viewBox', formatViewBox(to, wheelImage.viewBoxSize));
+      return;
+    }
+
+    const startTime = performance.now();
+    const duration = 240;
+
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - startTime) / duration);
+      // Cubic ease-out
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current: WheelCamera = {
+        zoom: from.zoom + (to.zoom - from.zoom) * eased,
+        panX: from.panX + (to.panX - from.panX) * eased,
+        panY: from.panY + (to.panY - from.panY) * eased,
+      };
+      renderedCameraRef.current = current;
+      svgEl.setAttribute('viewBox', formatViewBox(current, wheelImage.viewBoxSize));
+
+      if (progress < 1) {
+        animFrameRef.current = requestAnimationFrame(tick);
+      } else {
+        animFrameRef.current = null;
+      }
+    };
+
+    animFrameRef.current = requestAnimationFrame(tick);
+
+    return () => {
+      if (animFrameRef.current !== null) {
+        cancelAnimationFrame(animFrameRef.current);
+        animFrameRef.current = null;
+      }
+    };
+  }, [camera, wheelImage.viewBoxSize]);
 
   const lineageIds = useMemo(() => getLineageIds(selectedId), [selectedId]);
   const activePreviewId = hoveredId ?? focusedId ?? selectedId;
@@ -184,7 +255,7 @@ export function InteractiveWheel({
           startMidpointPct: midPct,
           startCamera: { ...cameraRef.current },
         };
-        setIsGestureActive(true);
+        isGestureActiveRef.current = true;
       }
     };
 
@@ -206,7 +277,7 @@ export function InteractiveWheel({
     const handleTouchEnd = (e: TouchEvent) => {
       if (pinchStateRef.current.active && e.touches.length < 2) {
         pinchStateRef.current.active = false;
-        setIsGestureActive(false);
+        isGestureActiveRef.current = false;
         suppressClickUntilRef.current = Date.now() + 200;
       }
     };
@@ -275,7 +346,7 @@ export function InteractiveWheel({
 
     if (!drag.moved && Math.hypot(dx, dy) > 8) {
       drag.moved = true;
-      setIsGestureActive(true);
+      isGestureActiveRef.current = true;
     }
 
     if (drag.moved) {
@@ -295,7 +366,7 @@ export function InteractiveWheel({
       drag.active = false;
       drag.pointerId = null;
       drag.moved = false;
-      setIsGestureActive(false);
+      isGestureActiveRef.current = false;
       if (wasMoved) {
         suppressClickUntilRef.current = Date.now() + 120;
       }
@@ -448,39 +519,35 @@ export function InteractiveWheel({
           isZoomed ? 'cursor-grab active:cursor-grabbing touch-none' : 'touch-pan-y'
         }`}
       >
-        <div
-          className={`relative w-full h-full will-change-transform ${
-            isGestureActive ? 'transition-none' : 'transition-transform duration-300 ease-out'
-          }`}
-          style={{
-            transform: `scale(${zoom}) translate(${camera.panX}%, ${camera.panY}%)`,
-            transformOrigin: '50% 50%',
-          }}
+        {imageError && (
+          <div className="absolute inset-0 flex items-center justify-center bg-[#CDD1D0] text-sm text-[#4A453E] pointer-events-none">
+            تصویر اصلی چرخه در دسترس نیست؛ ناحیه‌های تعاملی همچنان فعال هستند.
+          </div>
+        )}
+
+        {/* Unified Native-SVG Camera Stage (artwork + 110 interactive wedges zoom via viewBox without GPU blur) */}
+        <svg
+          ref={svgRef}
+          viewBox={initialViewBoxRef.current}
+          className="w-full h-full block"
+          role="group"
+          aria-label="ناحیه‌های تعاملی چرخهٔ طعمی قهوه‌آزمایان از حلقهٔ داخلی تا بیرونی"
         >
-          {/* Authentic Original SCA Coffee Taster's Flavor Wheel Artwork */}
-          {!imageError ? (
-            <img
-              src={wheelImage.path}
-              alt="تصویر اصلی چرخهٔ طعمی قهوه‌آزمایان SCA"
-              draggable={false}
-              referrerPolicy="no-referrer"
+          {/* Authentic High-Resolution SCA Coffee Taster's Flavor Wheel Artwork */}
+          {!imageError && (
+            <image
+              href={wheelImage.path}
+              x={0}
+              y={0}
+              width={wheelImage.viewBoxSize}
+              height={wheelImage.viewBoxSize}
+              preserveAspectRatio="xMidYMid meet"
               onError={() => setImageError(true)}
-              className="w-full h-full object-contain pointer-events-none select-none block"
+              className="pointer-events-none select-none"
             />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center bg-[#CDD1D0] text-sm text-[#4A453E]">
-              تصویر اصلی چرخه در دسترس نیست؛ ناحیه‌های تعاملی همچنان فعال هستند.
-            </div>
           )}
 
-          {/* Pixel-aligned SVG Interactive Wedge Overlay (all 110 blocks) */}
-          <svg
-            viewBox={`0 0 ${wheelImage.viewBoxSize} ${wheelImage.viewBoxSize}`}
-            className="absolute inset-0 w-full h-full"
-            role="group"
-            aria-label="ناحیه‌های تعاملی چرخهٔ طعمی قهوه‌آزمایان از حلقهٔ داخلی تا بیرونی"
-          >
-            {/* Render wedges cleanly so Ring 1, Ring 2, and Ring 3 never overlap */}
+          {/* Render wedges cleanly so Ring 1, Ring 2, and Ring 3 never overlap */}
             {wedgeGeometry.map(({ descriptor, visualPath, hitPath, ariaLabel }) => {
               const isSelected = selectedId === descriptor.id;
               const isAncestor = !isSelected && lineageIds.has(descriptor.id);
@@ -654,7 +721,6 @@ export function InteractiveWheel({
               )}
             </g>
           </svg>
-        </div>
 
         {/* Floating One-Tap Full-Wheel Reset Control when zoomed in */}
         {isZoomed && (
