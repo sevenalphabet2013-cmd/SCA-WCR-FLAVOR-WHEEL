@@ -1,0 +1,6 @@
+{
+  "name": "چرخ طعم قهوه آکادمی کیا",
+  "description": "پیش‌نمایش تعاملی چرخهٔ طعمی قهوه SCA با توضیحات فارسی و نمونه‌های مرجع کالیبراسیون بر پایهٔ WCR Sensory Lexicon 2.0 برای هنرجویان آکادمی کیا.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

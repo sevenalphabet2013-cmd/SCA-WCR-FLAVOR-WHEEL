@@ -1,11 +1,47 @@
-<div align="center">
+# چرخهٔ طعمی قهوه‌آزمایان — آکادمی کیا
+**Kia Academy — Interactive SCA Coffee Taster's Flavor Wheel (PWA)**
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+وب‌اپلیکیشن تعاملی و قابل‌نصب (PWA) برای آموزش چرخهٔ طعمی قهوه‌آزمایان بر پایهٔ **SCA Coffee Taster's Flavor Wheel**، واژه‌نامهٔ حسی **WCR Sensory Lexicon 2.0** و نمونه‌های تمرینی **SCA CVA Descriptive Form**.
 
-  <h1>Built with AI Studio</h2>
+---
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## ویژگی‌های فنی پروژه
+- **۱۰۰٪ استاتیک (Static SPA + PWA):** بدون نیاز به بک‌اند، دیتابیس یا کلید API در زمان اجرا (هیچ متغیر محیطی یا `GEMINI_API_KEY` برای انتشار لازم نیست).
+- **قابل‌نصب و آفلاین (PWA):** شامل `manifest.webmanifest`، سرویس‌ورکر خودکار (`vite-plugin-pwa`)، آیکون‌های استاندارد اندروید و آیفون (`pwa-192x192.png`، `pwa-512x512.png`، `pwa-maskable-512x512.png`، `apple-touch-icon.png`)، دکمهٔ نصب داخل برنامه و نشانگر حالت آفلاین.
+- **فونت محلی (Self-Hosted):** فونت متغیر فارسی «استعداد» (`public/fonts/estedad-*.woff2`) به‌صورت محلی میزبانی می‌شود تا بدون وابستگی به CDN خارجی و با سرعت بالا در ایران بارگذاری شود.
+- **دادهٔ قابل‌ویرایش در JSON:** تمام ۱۱۰ بلوک چرخه، تعاریف فارسی، نمونه‌های کالیبراسیون WCR و نمونه‌های CVA در فایل `src/data/flavorWheelData.json` نگهداری می‌شوند.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+---
 
-</div>
+## پیش‌نیازها و دستورات اجرا
+- **Node.js 20+** (یا جدیدتر)
+
+```bash
+# نصب وابستگی‌ها
+npm install
+
+# اجرای محیط توسعه روی پورت 3000
+npm run dev
+
+# اجرای تست‌های واحد (منطق چرخه، جست‌وجو، زوم و داده‌ها)
+npm test
+
+# بررسی خطاهای TypeScript
+npm run lint
+
+# ساخت خروجی نهایی آمادهٔ انتشار در پوشهٔ dist/
+npm run build
+```
+
+---
+
+## ویرایش محتوا و توضیحات فارسی
+برای اصلاح ترجمه‌ها، تعاریف، نمونه‌های مرجع یا وضعیت آیتم‌های صف بازبینی، تنها فایل زیر را ویرایش کنید:
+- `src/data/flavorWheelData.json`
+
+پس از ویرایش، دستور `npm test && npm run build` را اجرا کنید و پوشهٔ جدید `dist/` را منتشر کنید.
+
+---
+
+## راهنمای انتشار روی ساب‌دامین آکادمی (`kiaacademy.ir`)
+دستورالعمل کامل انتشار روی **cPanel / DirectAdmin**، **Nginx** و **Cloudflare Pages / لیارا** در فایل [`DEPLOY.md`](./DEPLOY.md) قرار دارد.

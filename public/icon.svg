@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="42%" r="68%">
+      <stop offset="0%" stop-color="#382C25" />
+      <stop offset="100%" stop-color="#221A16" />
+    </radialGradient>
+  </defs>
+
+  <!-- Full-bleed rounded-friendly background -->
+  <rect width="512" height="512" rx="108" fill="url(#bgGrad)" />
+
+  <!-- Subtle outer warm ring -->
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#F6F5F1" stroke-opacity="0.1" stroke-width="2" />
+
+  <!-- 9-Segment Coffee Flavor Wheel Ring (rInner=102, rOuter=184) -->
+  <g transform="translate(256, 256)">
+    <!-- Segment 1: Floral (-90° to -50°) -->
+    <path d="M 0,-184 A 184,184 0 0,1 118.27,-140.95 L 65.56,-78.14 A 102,102 0 0,0 0,-102 Z" fill="#DF3D84" stroke="#261E1A" stroke-width="4" stroke-linejoin="round" />
+    <!-- Segment 2: Fruity (-50° to -10°) -->
+    <path d="M 118.27,-140.95 A 184,184 0 0,1 181.20,-31.95 L 100.45,-17.71 A 102,102 0 0,0 65.56,-78.14 Z" fill="#E33E44" stroke="#261E1A" stroke-width="4" stroke-linejoin="round" />
+    <!-- Segment 3: Sour/Citrus (-10° to 30°) -->
+    <path d="M 181.20,-31.95 A 184,184 0 0,1 159.35,92.00 L 88.33,51.00 A 102,102 0 0,0 100.45,-17.71 Z" fill="#EBB728" stroke="#261E1A" stroke-width="4" stroke-linejoin="round" />
+    <!-- Segment 4: Green/Vegetative (30° to 70°) -->
+    <path d="M 159.35,92.00 A 184,184 0 0,1 62.93,172.90 L 34.89,95.85 A 102,102 0 0,0 88.33,51.00 Z" fill="#1F8A5B" stroke="#261E1A" stroke-width="4" stroke-linejoin="round" />
+    <!-- Segment 5: Other (70° to 110°) -->
+    <path d="M 62.93,172.90 A 184,184 0 0,1 -62.93,172.90 L -34.89,95.85 A 102,102 0 0,0 34.89,95.85 Z" fill="#2A9AB8" stroke="#261E1A" stroke-width="4" stroke-linejoin="round" />
+    <!-- Segment 6: Roasted (110° to 150°) -->
+    <path d="M -62.93,172.90 A 184,184 0 0,1 -159.35,92.00 L -88.33,51.00 A 102,102 0 0,0 -34.89,95.85 Z" fill="#C46529" stroke="#261E1A" stroke-width="4" stroke-linejoin="round" />
+    <!-- Segment 7: Spices (150° to 190°) -->
+    <path d="M -159.35,92.00 A 184,184 0 0,1 -181.20,-31.95 L -100.45,-17.71 A 102,102 0 0,0 -88.33,51.00 Z" fill="#AE2B42" stroke="#261E1A" stroke-width="4" stroke-linejoin="round" />
+    <!-- Segment 8: Nutty/Cocoa (190° to 230°) -->
+    <path d="M -181.20,-31.95 A 184,184 0 0,1 -118.27,-140.95 L -65.56,-78.14 A 102,102 0 0,0 -100.45,-17.71 Z" fill="#9A6849" stroke="#261E1A" stroke-width="4" stroke-linejoin="round" />
+    <!-- Segment 9: Sweet (230° to 270°) -->
+    <path d="M -118.27,-140.95 A 184,184 0 0,1 0,-184 L 0,-102 A 102,102 0 0,0 -65.56,-78.14 Z" fill="#E37B54" stroke="#261E1A" stroke-width="4" stroke-linejoin="round" />
+
+    <!-- Subtle inner tonal ring for depth -->
+    <circle cx="0" cy="0" r="142" fill="none" stroke="#261E1A" stroke-opacity="0.22" stroke-width="3" />
+
+    <!-- Warm cream center hub -->
+    <circle cx="0" cy="0" r="94" fill="#F6F5F1" />
+    <circle cx="0" cy="0" r="84" fill="none" stroke="#DDD8CE" stroke-width="2" />
+
+    <!-- Stylized roasted coffee bean emblem inside center hub -->
+    <g transform="rotate(-24)">
+      <ellipse cx="0" cy="0" rx="34" ry="48" fill="#2A211C" />
+      <path d="M 0,-44 C 12,-20 -12,20 0,44" fill="none" stroke="#F6F5F1" stroke-width="6.5" stroke-linecap="round" />
+    </g>
+  </g>
+</svg>
