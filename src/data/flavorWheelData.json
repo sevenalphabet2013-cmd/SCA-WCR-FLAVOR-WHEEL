@@ -5,7 +5,9 @@
   "officialPdfPath": "/assets/aistudio/20170622_WCR_Sensory_Lexicon_2-0-1_fb2f016f.pdf",
   "officialWcrWebUrl": "https://worldcoffeeresearch.org/resources/sensory-lexicon",
   "wheelImage": {
-    "path": "/assets/flavor-wheel.png",
+    "path": "/assets/flavor-wheel-en.svg",
+    "pathFa": "/assets/flavor-wheel-fa.svg",
+    "pathEn": "/assets/flavor-wheel-en.svg",
     "viewBoxSize": 1000,
     "center": {
       "x": 500,
@@ -13,17 +15,17 @@
     },
     "rings": {
       "1": {
-        "inner": 95.26,
-        "outer": 148.1
+        "inner": 93.83,
+        "outer": 145.54
       },
       "2": {
-        "inner": 150.43,
-        "outer": 265.34
+        "inner": 148.94,
+        "outer": 262.01
       },
       "3": {
-        "inner": 267.24,
-        "outer": 393.53,
-        "hitOuter": 478.45
+        "inner": 263.56,
+        "outer": 388.31,
+        "hitOuter": 492
       }
     }
   },

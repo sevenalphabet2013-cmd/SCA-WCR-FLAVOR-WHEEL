@@ -74,6 +74,8 @@ export interface FlavorWheelDataset {
   officialCvaExamplesUrl?: string;
   wheelImage: {
     path: string;
+    pathFa?: string;
+    pathEn?: string;
     viewBoxSize: number;
     center: { x: number; y: number };
     rings: {

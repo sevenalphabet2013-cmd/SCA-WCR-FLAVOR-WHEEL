@@ -40,6 +40,8 @@ test('dataset contains all 110 SCA Flavor Wheel blocks with zero integrity error
   assert.equal(ring2.length, 28);
   assert.equal(ring3.length, 73);
   assert.equal(flavorWheelDataset.descriptors.length, 110);
+  assert.equal(flavorWheelDataset.wheelImage.pathFa, '/assets/flavor-wheel-fa.svg');
+  assert.equal(flavorWheelDataset.wheelImage.pathEn, '/assets/flavor-wheel-en.svg');
 });
 
 test('Lemon test case (Fruity -> Citrus Fruit -> Lemon) matches WCR 2.0 page 21 accurately', () => {

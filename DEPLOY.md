@@ -26,7 +26,7 @@ npm run build
 - `sw.js` و `registerSW.js`
 - `.htaccess`، `_headers`، `_redirects`
 - `pwa-192x192.png`، `pwa-512x512.png`، `pwa-maskable-512x512.png`، `apple-touch-icon.png`، `icon.svg`
-- `assets/` (باندل‌های JS/CSS، تصویر چرخه `flavor-wheel.png` و PDFهای رسمی در `assets/aistudio/`)
+- `assets/` (باندل‌های JS/CSS، فایل‌های برداری چرخه `flavor-wheel-fa.svg` و `flavor-wheel-en.svg` و PDFهای رسمی در `assets/aistudio/`)
 - `fonts/` (فونت محلی `estedad-*.woff2`)
 
 ---

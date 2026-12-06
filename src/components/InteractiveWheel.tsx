@@ -21,6 +21,7 @@ import {
   WHEEL_ZOOM_STEPS,
   type WheelCamera,
 } from '../utils/wheelGeometry';
+import { VectorWheelArtwork } from './VectorWheelArtwork';
 
 function formatViewBox(camera: WheelCamera, viewBoxSize: number): string {
   const vb = cameraToViewBox(camera, viewBoxSize);
@@ -99,9 +100,18 @@ export function InteractiveWheel({
   const isZoomed = zoom > 1.02;
   const { wheelImage, descriptors } = flavorWheelDataset;
   const { cx, cy } = { cx: wheelImage.center.x, cy: wheelImage.center.y };
+  const wheelArtworkSrc = isFa
+    ? wheelImage.pathFa ?? wheelImage.path
+    : wheelImage.pathEn ?? wheelImage.path;
   const initialViewBoxRef = useRef<string>(
     formatViewBox(DEFAULT_WHEEL_CAMERA, wheelImage.viewBoxSize)
   );
+
+  const handleArtworkError = useCallback(() => setImageError(true), []);
+
+  useEffect(() => {
+    setImageError(false);
+  }, [wheelArtworkSrc]);
 
   // Drive SVG viewBox directly (instant during pinch/drag, smooth rAF ease-out on click/reset)
   // so the browser re-rasterizes artwork & vector wedges at full native device resolution.
@@ -421,7 +431,7 @@ export function InteractiveWheel({
   return (
     <section
       aria-label={isFa ? 'چرخهٔ طعمی قهوه‌آزمایان SCA' : "SCA Coffee Taster's Flavor Wheel"}
-      className="bg-[#CDD1D0] border border-[#D8D6CE] rounded-2xl overflow-hidden flex flex-col"
+      className="bg-[#DBDAD9] border border-[#D8D6CE] rounded-2xl overflow-hidden flex flex-col"
     >
       {/* Top Wheel Toolbar */}
       <div className="px-3 sm:px-4 py-2 bg-white/85 backdrop-blur-sm border-b border-[#DCDAD2] flex items-center justify-between gap-2 sm:gap-3">
@@ -537,14 +547,14 @@ export function InteractiveWheel({
         }`}
       >
         {imageError && (
-          <div className="absolute inset-0 flex items-center justify-center bg-[#CDD1D0] text-sm text-[#4A453E] pointer-events-none px-4 text-center">
+          <div className="absolute inset-0 flex items-center justify-center bg-[#DBDAD9] text-sm text-[#4A453E] pointer-events-none px-4 text-center">
             {isFa
               ? 'تصویر اصلی چرخه در دسترس نیست؛ ناحیه‌های تعاملی همچنان فعال هستند.'
               : 'Original wheel image is unavailable; interactive sectors remain active.'}
           </div>
         )}
 
-        {/* Unified Native-SVG Camera Stage (artwork + 110 interactive wedges zoom via viewBox without GPU blur) */}
+        {/* Unified Native-SVG Camera Stage (true vector artwork + 110 interactive wedges zoom losslessly via viewBox) */}
         <svg
           ref={svgRef}
           viewBox={initialViewBoxRef.current}
@@ -556,17 +566,12 @@ export function InteractiveWheel({
               : "Interactive SCA Coffee Taster's Flavor Wheel sectors from inner to outer ring"
           }
         >
-          {/* Authentic High-Resolution SCA Coffee Taster's Flavor Wheel Artwork */}
+          {/* Authentic True-Vector SCA Coffee Taster's Flavor Wheel Artwork (Farsi / English) */}
           {!imageError && (
-            <image
-              href={wheelImage.path}
-              x={0}
-              y={0}
-              width={wheelImage.viewBoxSize}
-              height={wheelImage.viewBoxSize}
-              preserveAspectRatio="xMidYMid meet"
-              onError={() => setImageError(true)}
-              className="pointer-events-none select-none"
+            <VectorWheelArtwork
+              src={wheelArtworkSrc}
+              viewBoxSize={wheelImage.viewBoxSize}
+              onError={handleArtworkError}
             />
           )}
 

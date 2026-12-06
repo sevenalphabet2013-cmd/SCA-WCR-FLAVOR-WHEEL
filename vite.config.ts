@@ -15,7 +15,8 @@ export default defineConfig(() => {
         includeAssets: [
           'icon.svg',
           'apple-touch-icon.png',
-          'assets/flavor-wheel.png',
+          'assets/flavor-wheel-fa.svg',
+          'assets/flavor-wheel-en.svg',
           'fonts/estedad-arabic-wght-normal.woff2',
           'fonts/estedad-latin-wght-normal.woff2',
         ],
